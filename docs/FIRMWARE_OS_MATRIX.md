@@ -6,6 +6,23 @@ The BIOS can prepare a correct platform, but it cannot by itself deliver ROCm,
 hardware video acceleration or transparent unified-memory migration. The target
 must be split between firmware, ACPI and the Linux graphics/compute stack.
 
+## What “awaiting hardware data” means
+
+No specific Beta 5.1 defect or brick has been discovered. The missing data are
+ordinary runtime captures that cannot be reconstructed from a ROM file:
+
+- final ACPI tables after firmware initialization;
+- Linux IOMMU and PCI resource enumeration;
+- CPU/GPU temperature and SMU metrics;
+- C-state and GFXOFF residency;
+- wall-power measurements;
+- KFD, ROCm and video-acceleration detection.
+
+The collection script is read-only and does not alter or flash the BIOS. Its
+purpose is to replace assumptions with measurements before a Beta ROM is made.
+Contributors can provide captures from multiple boards, including unsuccessful
+configurations; these data help identify board-to-board differences safely.
+
 ## Firmware controls already confirmed in P5
 
 | Function | Firmware control | Current default | Intended Beta treatment |
