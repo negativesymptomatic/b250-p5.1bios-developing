@@ -1,0 +1,4 @@
+.cache/
+Build/
+BC250DXEv2ACPIAutoInjectPkg/Build/
+BC250DXEv2ACPIAutoInjectPkg/AcpiTables/Generated/

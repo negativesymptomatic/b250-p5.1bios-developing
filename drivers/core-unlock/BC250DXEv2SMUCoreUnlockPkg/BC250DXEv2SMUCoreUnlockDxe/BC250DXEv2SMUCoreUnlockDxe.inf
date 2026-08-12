@@ -1,0 +1,30 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = MeiMeiDXEv2_SMU_CoreUnlock
+  FILE_GUID                      = 2f3d426d-6a54-4a6b-82d0-1207cc5b6d92
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = BC250DXEv2SMUCoreUnlockEntryPoint
+
+[Sources]
+  BC250DXEv2SMUCoreUnlockDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  BC250DXEv2SMUCoreUnlockPkg/BC250DXEv2SMUCoreUnlockPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  PciSegmentLib
+  TimerLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiVariableArchProtocolGuid
+
+[Depex]
+  gEfiVariableArchProtocolGuid

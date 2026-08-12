@@ -1,0 +1,10 @@
+[Defines]
+  # Package identity used by EDK II when resolving this package's metadata.
+  DEC_SPECIFICATION              = 0x0001001A
+  PACKAGE_NAME                   = MeiMeiDXEv2_ColdBoot
+  PACKAGE_GUID                   = 6a4a730c-2f13-4f50-bc7d-7b6f4ac8b6b5
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  # Expose the public request-variable header to package consumers.
+  Include

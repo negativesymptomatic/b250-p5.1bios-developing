@@ -1,0 +1,21 @@
+# Proprietary firmware images must never be committed.
+*.ROM
+Robin5.00
+
+# Extracted firmware trees and local build products.
+Build/
+build/
+extract/
+*.efi
+*.ffs
+*.fv
+*.pe
+
+# Release deltas are uploaded as GitHub release assets, not stored in Git history.
+*.xdelta
+
+# Tool and container caches.
+.cache/
+target/
+__pycache__/
+.DS_Store
