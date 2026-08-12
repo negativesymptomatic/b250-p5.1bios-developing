@@ -14,3 +14,8 @@ reproducibility. The integration helper in `tools/build_51_alpha3.py` documents
 how the guarded FFS drivers were placed in the P5 DXE firmware volume. It is a
 research helper, not a one-command public build: it expects legally obtained,
 locally extracted P5 firmware objects and external UEFI tooling.
+
+`tools/build_51_alpha4.py` applies the fixed-width Setup/HII navigation changes
+used by Alpha 4. It starts from the locally extracted Alpha 3 Setup payload,
+changes no hardware defaults, and refuses to proceed if the expected original
+strings or IFR byte sequence are not present exactly once.
