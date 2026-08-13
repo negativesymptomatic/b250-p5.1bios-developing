@@ -75,6 +75,24 @@ Alpha 4 exposes vendor controls for controlled hardware research. It does not
 claim that every setting works on BC-250 hardware, and it does not make unsafe
 SMU values safe.
 
+### Why there is no Beta 5.1 ROM yet
+
+Beta 5.1 is not blocked by a known firmware failure. We simply do not yet have
+the runtime measurements needed to turn the planned profiles into responsible
+firmware defaults.
+
+Static analysis can confirm module integrity, variable offsets and ACPI source
+code, but a complete ACPI namespace is assembled while the board boots. We need
+captures from real BC-250 hardware to check that vendor-generated CPU objects do
+not overlap with the optional injected SSDTs and to verify IOMMU enumeration,
+telemetry, idle residency, GPU metrics and power consumption.
+
+The Beta 5.1 branch therefore contains documentation and read-only collection
+and analysis tools. Running these tools does not flash or modify the firmware.
+No Beta image will be labelled ready until the collected evidence passes the
+published qualification gates. This is normal validation work, not evidence
+that Alpha 4 has already failed or damaged a board.
+
 ## Current firmware controls
 
 The development BIOS exposes or investigates:
@@ -181,6 +199,7 @@ Patched outputs must always be checked against the release-specific SHA-256 befo
 - IOMMU/Above 4G/UMA exposure: mapped through IFR, not hardware tested
 - SMU controls: mapped, dangerous values intentionally not automated
 - Alpha 4 menu exposure: statically verified, not hardware tested
+- Beta 5.1 qualification tools: implemented; awaiting runtime captures from real boards
 - GPU CU/ROP/cache unlock: research proposal only
 - ROCm and broader OS support: future work
 
