@@ -61,6 +61,20 @@ This does not mean that every fused or disabled hardware block can be recovered.
 
 Alpha 3 is the first version intended for public review. It is **not** a recommendation to flash the firmware.
 
+### Alpha 4 — conservative platform-control exposure
+
+- Renamed the existing cross-form NBIO entry to `AMD NBIO Controls` so its real scope is clear.
+- Exposed the original P5 AMD CBS/NBIO pages for integrated graphics, UMA, IOMMU and PCIe configuration.
+- Added a direct link to the original P5 `SMU Debug Options` form, labelled `SMU LAB - KEEP AUTO`.
+- Preserved the legacy North Bridge form under `Memory Configuration`.
+- Kept IOMMU, Above 4G, UMA, SMU, voltage, clock, current and power defaults unchanged.
+- Retained all three guarded Alpha 3 DXE drivers and the original IPv4 PXE driver byte-for-byte.
+- Changed only Setup and its compressed parent container; 256 other inventoried modules remain unchanged.
+
+Alpha 4 exposes vendor controls for controlled hardware research. It does not
+claim that every setting works on BC-250 hardware, and it does not make unsafe
+SMU values safe.
+
 ## Current firmware controls
 
 The development BIOS exposes or investigates:
@@ -166,6 +180,7 @@ Patched outputs must always be checked against the release-specific SHA-256 befo
 - Automatic cold boot: statically verified, not hardware tested on P5.00
 - IOMMU/Above 4G/UMA exposure: mapped through IFR, not hardware tested
 - SMU controls: mapped, dangerous values intentionally not automated
+- Alpha 4 menu exposure: statically verified, not hardware tested
 - GPU CU/ROP/cache unlock: research proposal only
 - ROCm and broader OS support: future work
 
